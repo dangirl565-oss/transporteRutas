@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Direct</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { margin: 10px; padding: 10px 20px; }
+        .result { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .error { color: red; }
+        .success { color: green; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Test API Diagnostics</h1>
+    
+    <h2>Database Tests</h2>
+    <button onclick="testDatabase()">Test Database Structure</button>
+    <button onclick="testManualTimesUpdate()">Test Manual Times Update</button>
+    
+    <h2>API Tests</h2>
+    <button onclick="testSimpleAPI()">Test Simple API</button>
+    <button onclick="testUpdateManualTimes()">Test Update Manual Times API</button>
+    
+    <div id="result"></div>
+
+    <script src="test_simple.js"></script>
+    <script>
+        const resultDiv = document.getElementById('result');
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = message;
+            resultDiv.appendChild(div);
+        }
+        
+        async function testDatabase() {
+            addResult('Testing database structure...', 'info');
+            
+            try {
+                const response = await fetch('debug_database.php');
+                const data = await response.json();
+                
+                if (data.error) {
+                    addResult(`Database Error: ${data.error}`, 'error');
+                } else {
+                    addResult(`Database Connection: ${data.database_connection}`, 'success');
+                    addResult(`Table Exists: ${data.table_exists}`, data.table_exists ? 'success' : 'error');
+                    addResult(`Route Count: ${data.route_count}`, 'info');
+                    addResult(`Has Manual Columns: ${data.has_manual_columns}`, data.has_manual_columns ? 'success' : 'error');
+                    addResult(`Columns: ${data.columns.join(', ')}`, 'info');
+                    
+                    if (data.first_route) {
+                        addResult(`First Route ID: ${data.first_route.id}`, 'info');
+                    }
+                }
+            } catch (error) {
+                addResult(`Network Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testManualTimesUpdate() {
+            addResult('Testing manual times update directly...', 'info');
+            
+            try {
+                const response = await fetch('test_manual_times.php');
+                const data = await response.json();
+                
+                if (data.error) {
+                    addResult(`Update Test Error: ${data.error}`, 'error');
+                } else if (data.success) {
+                    addResult('Manual times update successful!', 'success');
+                    addResult(`Updated data: ${JSON.stringify(data.updated_data)}`, 'info');
+                } else {
+                    addResult('Manual times update failed', 'error');
+                    addResult(`DB Error: ${JSON.stringify(data.db_error)}`, 'error');
+                }
+            } catch (error) {
+                addResult(`Network Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Override console functions to show in page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addResult(args.join(' '), 'info');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addResult(args.join(' '), 'error');
+        };
+    </script>
+</body>
+</html>

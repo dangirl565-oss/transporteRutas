@@ -1,0 +1,70 @@
+# Archivos de configuración sensibles
+config/database.php
+config/production.php
+config/local.php
+
+# Archivos de entorno
+.env
+.env.local
+.env.production
+
+# Archivos de sistema Windows
+*.bat
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+
+# Archivos de backup
+*.bak
+backup_*
+
+# Archivos de test locales
+test_*.php
+debug_*.php
+check_*.php
+verify_*.php
+listar_*.php
+
+# Carpetas de sistema
+.vscode/
+.idea/
+node_modules/
+
+# Archivos específicos del proyecto local
+cambiar_password_*.php
+generar_hash_password.php
+exportar_*.php
+importar_*.php
+setup_*.php
+crear_tabla_*.php
+migrar_*.php
+sincronizar_*.php
+ver_hash_*.php
+verify_*.php
+diagnose_*.js
+
+# Archivos de Cloudflare Tunnel (solo para desarrollo local)
+iniciar_tunnel*.bat
+verificar_tipo_tunnel.bat
+encontrar_archivos_cloudflare.bat
+instalar_servicio_tunnel.bat
+
+# Documentación de desarrollo (mantener solo la esencial)
+FIX_*.md
+RESUMEN_*.md
+CORRECCION_*.md
+SOLUCION_*.md
+TROUBLESHOOTING_*.md
+
+# Archivos de Google Sheets (backup)
+backup_google_sheets/
+
+# Archivos de mapa extraídos
+Mapa/extracted/
+
+# Archivos de configuración específicos de desarrollo
+config.yml.example

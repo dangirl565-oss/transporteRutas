@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Admin Users Fix</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .info { color: blue; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Verificación de Fix: Módulo Admin Users</h1>
+    
+    <h2>Problema Identificado:</h2>
+    <p class="error">❌ El módulo #admin-users estaba dentro del modal #routePinModal</p>
+    <p class="info">Esto causaba que tuviera dimensiones 0x0 porque el modal está oculto</p>
+    
+    <h2>Solución Aplicada:</h2>
+    <p class="success">✅ Módulo movido dentro de &lt;div class="main"&gt;</p>
+    <p class="success">✅ Eliminados estilos inline forzados (!important)</p>
+    <p class="success">✅ Módulo ahora usa clases CSS normales</p>
+    
+    <h2>Estructura Correcta:</h2>
+    <pre>
+&lt;div class="main"&gt;
+    &lt;!-- Dashboard Module --&gt;
+    &lt;div class="module active" id="dashboard"&gt;...&lt;/div&gt;
+    
+    &lt;!-- Choferes Module --&gt;
+    &lt;div class="module" id="choferes"&gt;...&lt;/div&gt;
+    
+    &lt;!-- ... otros módulos ... --&gt;
+    
+    &lt;!-- Admin Users Module --&gt;
+    &lt;div class="module" id="admin-users"&gt;
+        &lt;div class="module-header"&gt;...&lt;/div&gt;
+        &lt;div class="module-content"&gt;...&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- End of .main --&gt;
+
+&lt;!-- Modal de PIN de Ruta --&gt;
+&lt;div id="routePinModal" class="modal"&gt;...&lt;/div&gt;
+    </pre>
+    
+    <h2>Instrucciones para Probar:</h2>
+    <ol>
+        <li>Presiona <strong>Ctrl + F5</strong> para limpiar caché del navegador</li>
+        <li>Inicia sesión como administrador</li>
+        <li>Click en "Usuarios Administradores" en el menú</li>
+        <li>Deberías ver la tabla con el usuario admin</li>
+    </ol>
+    
+    <h2>Verificación en Consola:</h2>
+    <p>Abre la consola del navegador (F12) y ejecuta:</p>
+    <pre>
+// Verificar que el módulo existe
+const module = document.getElementById('admin-users');
+console.log('Módulo encontrado:', module ? 'SÍ' : 'NO');
+
+// Verificar padre
+console.log('Padre:', module.parentElement.className);
+console.log('Padre ID:', module.parentElement.id);
+
+// Verificar dimensiones
+const rect = module.getBoundingClientRect();
+console.log('Dimensiones:', rect.width + 'x' + rect.height);
+
+// Verificar visibilidad
+const styles = window.getComputedStyle(module);
+console.log('Display:', styles.display);
+console.log('Visibility:', styles.visibility);
+    </pre>
+    
+    <h2>Resultado Esperado:</h2>
+    <pre class="success">
+Módulo encontrado: SÍ
+Padre: main
+Padre ID: main
+Dimensiones: [ancho]x[alto] (no 0x0)
+Display: block (cuando está activo)
+Visibility: visible
+    </pre>
+    
+    <hr>
+    <p><strong>Archivo modificado:</strong> index.html</p>
+    <p><strong>Cambios:</strong> Módulo #admin-users movido de dentro de #routePinModal a dentro de .main</p>
+</body>
+</html>

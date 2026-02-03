@@ -1,0 +1,10 @@
+# Proteger scripts de base de datos
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "*.php">
+    Order Allow,Deny
+    Deny from all
+</Files>

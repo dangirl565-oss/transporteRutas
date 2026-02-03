@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Route Data</title>
+    <script src="assets/js/api.js"></script>
+</head>
+<body>
+    <h1>Test: Datos de Ruta</h1>
+    <div id="output"></div>
+    
+    <script>
+        async function testRoute() {
+            const output = document.getElementById('output');
+            
+            try {
+                // Test 1: Obtener ruta desde API
+                output.innerHTML += '<h2>Test 1: API getRuta(12)</h2>';
+                const route = await ApiService.getRuta(12);
+                
+                output.innerHTML += '<p><strong>Route ID:</strong> ' + route.id + '</p>';
+                output.innerHTML += '<p><strong>Status:</strong> ' + route.status + '</p>';
+                output.innerHTML += '<p><strong>Invoices type:</strong> ' + typeof route.invoices + '</p>';
+                output.innerHTML += '<p><strong>Invoices is Array:</strong> ' + Array.isArray(route.invoices) + '</p>';
+                output.innerHTML += '<p><strong>Invoices length:</strong> ' + (route.invoices ? route.invoices.length : 'undefined') + '</p>';
+                
+                if (route.invoices && route.invoices.length > 0) {
+                    output.innerHTML += '<h3>Facturas:</h3>';
+                    output.innerHTML += '<pre>' + JSON.stringify(route.invoices, null, 2) + '</pre>';
+                } else {
+                    output.innerHTML += '<p style="color: red;">❌ No hay facturas o invoices no es un array</p>';
+                }
+                
+                // Test 2: Verificar estructura
+                output.innerHTML += '<hr><h2>Test 2: Estructura de Ruta</h2>';
+                output.innerHTML += '<pre>' + JSON.stringify(route, null, 2) + '</pre>';
+                
+            } catch (error) {
+                output.innerHTML += '<p style="color: red;">Error: ' + error.message + '</p>';
+                console.error(error);
+            }
+        }
+        
+        testRoute();
+    </script>
+</body>
+</html>

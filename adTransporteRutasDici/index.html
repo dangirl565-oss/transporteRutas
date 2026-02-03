@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Distribución</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet Omnivore -->
+    <script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.2.0/leaflet-omnivore.min.js'></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Navigation Sidebar -->
+        <div class="navigation" id="navigation">
+            <ul>
+                <li>
+                    <a href="#">
+                        <span class="icon">
+                            <i class="fas fa-truck"></i>
+                        </span>
+                        <span class="title">DistribuSys</span>
+                    </a>
+                </li>
+                <li class="menu-item active" data-module="dashboard">
+                    <a href="#dashboard">
+                        <span class="icon">
+                            <i class="fas fa-home"></i>
+                        </span>
+                        <span class="title">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="choferes">
+                    <a href="#choferes">
+                        <span class="icon">
+                            <i class="fas fa-user-tie"></i>
+                        </span>
+                        <span class="title">Registro de Choferes</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="vehiculos">
+                    <a href="#vehiculos">
+                        <span class="icon">
+                            <i class="fas fa-car"></i>
+                        </span>
+                        <span class="title">Registro de Vehículos</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="admin-choferes">
+                    <a href="#admin-choferes">
+                        <span class="icon">
+                            <i class="fas fa-users-cog"></i>
+                        </span>
+                        <span class="title">Administración de Choferes</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="admin-vehiculos">
+                    <a href="#admin-vehiculos">
+                        <span class="icon">
+                            <i class="fas fa-cogs"></i>
+                        </span>
+                        <span class="title">Administración de Vehículos</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="asignacion-ruta">
+                    <a href="#asignacion-ruta">
+                        <span class="icon">
+                            <i class="fas fa-route"></i>
+                        </span>
+                        <span class="title">Asignación Ruta</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="admin-users">
+                    <a href="#admin-users">
+                        <span class="icon">
+                            <i class="fas fa-user-shield"></i>
+                        </span>
+                        <span class="title">Usuarios Administradores</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="historial-kilometraje">
+                    <a href="#historial-kilometraje">
+                        <span class="icon">
+                            <i class="fas fa-history"></i>
+                        </span>
+                        <span class="title">Historial de Kilometraje</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-module="logout">
+                    <a href="#logout" onclick="logoutAdmin()">
+                        <span class="icon">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </span>
+                        <span class="title">Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main" id="main">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="toggle" id="toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <div class="search">
+                    <label>
+                        <input type="text" placeholder="Buscar...">
+                        <i class="fas fa-search"></i>
+                    </label>
+                </div>
+
+                <div class="user-info">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Module -->
+            <div class="module active" id="dashboard">
+                <!-- Cards Box -->
+                <div class="cardBox">
+                    <div class="card">
+                        <div>
+                            <div class="numbers" id="totalChoferes">0</div>
+                            <div class="cardName">Choferes</div>
+                        </div>
+                        <div class="iconBx">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="numbers" id="totalVehiculos">0</div>
+                            <div class="cardName">Vehículos</div>
+                        </div>
+                        <div class="iconBx">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="numbers" id="totalRegistros">0</div>
+                            <div class="cardName">Registros Totales</div>
+                        </div>
+                        <div class="iconBx">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="numbers" id="vehiculosActivos">0</div>
+                            <div class="cardName">Vehículos Activos</div>
+                        </div>
+                        <div class="iconBx">
+                            <i class="fas fa-truck-moving"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="details">
+                    <!-- Recent Orders -->
+                    <div class="recentOrders">
+                        <div class="cardHeader">
+                            <h2>Choferes Registrados</h2>
+                            <a href="#" class="btn" onclick="switchModule('choferes')">Ver todos</a>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <td>Nombre</td>
+                                    <td>Apellido</td>
+                                    <td>Cédula</td>
+                                    <td>Estado</td>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardChoferesTable">
+                                <!-- Contenido dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Recent Customers -->
+                    <div class="recentCustomers">
+                        <div class="cardHeader">
+                            <h2>Vehículos Recientes</h2>
+                        </div>
+                        <table id="dashboardVehiculosTable">
+                            <!-- Contenido dinámico -->
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Choferes Module -->
+            <div class="module" id="choferes">
+                <div class="module-header">
+                    <h2>Registro de Choferes</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="openChoferModal()">
+                            <i class="fas fa-plus"></i> Nuevo Chofer
+                        </button>
+                        <button class="btn btn-info" onclick="openGoogleSheetsImport()">
+                            <i class="fab fa-google"></i> Importar Google Sheets
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="choferesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Cédula</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="choferesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vehiculos Module -->
+            <div class="module" id="vehiculos">
+                <div class="module-header">
+                    <h2>Registro de Vehículos</h2>
+                    <button class="btn btn-primary" onclick="openVehiculoModal()">
+                        <i class="fas fa-plus"></i> Nuevo Vehículo
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="vehiculosTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Año</th>
+                                <th>Color</th>
+                                <th>Tipo</th>
+                                <th>Kilometraje</th>
+                                <th>Chofer</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiculosTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Choferes Module -->
+            <div class="module" id="admin-choferes">
+                <div class="module-header">
+                    <h2>Administración de Choferes</h2>
+                    <div class="admin-controls">
+                        <div class="search-filters">
+                            <input type="text" id="choferSearchFilter"
+                                placeholder="Buscar por nombre, apellido o cédula..." class="filter-input">
+                            <button class="btn btn-secondary" onclick="clearChoferFilters()">
+                                <i class="fas fa-times"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="adminChoferesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Cédula</th>
+                                <th>Vehículo Asignado</th>
+                                <th>Estado</th>
+                                <th>Motivo Inactividad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminChoferesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Vehiculos Module -->
+            <div class="module" id="admin-vehiculos">
+                <div class="module-header">
+                    <h2>Administración de Vehículos</h2>
+                    <div class="admin-controls">
+                        <div class="search-filters">
+                            <input type="text" id="vehiculoSearchFilter" placeholder="Buscar por placa o modelo..."
+                                class="filter-input">
+                            <button class="btn btn-secondary" onclick="clearVehiculoFilters()">
+                                <i class="fas fa-times"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="adminVehiculosTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Año</th>
+                                <th>Chofer</th>
+                                <th>Estado</th>
+                                <th>Motivo Inactividad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminVehiculosTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Asignacion Ruta Module -->
+            <div class="module" id="asignacion-ruta">
+                <div class="module-header">
+                    <h2>Asignación de Rutas</h2>
+                    <p>Sistema de gestión de rutas de entrega</p>
+                </div>
+
+                <!-- Game-like Interface -->
+                <div class="game-interface">
+                    <!-- Main Menu Cards -->
+                    <div class="game-menu" id="gameMenu">
+                        <div class="game-card" onclick="openRouteAssignment()">
+                            <div class="game-card-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h3>Crear Nueva Ruta</h3>
+                            <p>Asignar vehículos, facturas y destinos</p>
+                        </div>
+
+                        <div class="game-card" onclick="openActiveRoutes()">
+                            <div class="game-card-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3>Rutas Activas</h3>
+                            <p>Monitorear rutas en progreso</p>
+                        </div>
+
+                        <div class="game-card" onclick="openRouteHistory()">
+                            <div class="game-card-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h3>Historial de Rutas</h3>
+                            <p>Ver rutas completadas</p>
+                        </div>
+
+                        <div class="game-card" onclick="openTransferManagement()">
+                            <div class="game-card-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Gestión Transferencias</h3>
+                            <p>Administrar facturas y envíos</p>
+                        </div>
+
+                        <div class="game-card" onclick="openDriverPerformance()">
+                            <div class="game-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Rendimiento Conductores</h3>
+                            <p>Analizar tiempos y eficiencia</p>
+                        </div>
+                    </div>
+
+                    <!-- Route Assignment Screen (Frame 1) -->
+                    <div class="game-screen" id="routeAssignmentScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToMenu()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <h3>Crear Que Nueva Ruta de Entrega</h3>
+                        </div>
+
+                        <div class="assignment-container">
+                            <!-- Vehicle Selection -->
+                            <div class="vehicle-selection-section">
+                                <h4>1. Seleccionar Vehículo Disponible</h4>
+                                <div class="vehicle-grid" id="availableVehiclesGrid">
+                                    <!-- Dynamic Vehicles -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Driver Performance Screen -->
+                    <div class="game-screen" id="driverPerformanceScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToMenu()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <h3>Rendimiento de Conductores</h3>
+                        </div>
+
+                        <div class="performance-container">
+                            <!-- Driver Cards Grid -->
+                            <div class="drivers-performance-section">
+                                <h4>Seleccionar Conductor para Ver Rendimiento</h4>
+                                <div class="drivers-grid" id="driversPerformanceGrid">
+                                    <!-- Dynamic Driver Cards -->
+                                </div>
+                            </div>
+
+                            <!-- Driver Performance Detail Modal -->
+                            <div class="modal" id="driverPerformanceModal">
+                                <div class="modal-content performance-modal-content">
+                                    <div class="modal-header">
+                                        <h3 id="driverPerformanceTitle">Rendimiento del Conductor</h3>
+                                        <button class="btn-close" onclick="closeDriverPerformanceModal()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="performance-stats-grid">
+                                            <div class="performance-stat-card">
+                                                <div class="stat-icon">
+                                                    <i class="fas fa-route"></i>
+                                                </div>
+                                                <div class="stat-info">
+                                                    <div class="stat-number" id="driverTotalRoutes">0</div>
+                                                    <div class="stat-label">Rutas Completadas</div>
+                                                </div>
+                                            </div>
+                                            <div class="performance-stat-card">
+                                                <div class="stat-icon">
+                                                    <i class="fas fa-clock"></i>
+                                                </div>
+                                                <div class="stat-info">
+                                                    <div class="stat-number" id="driverAvgTime">0h 0m</div>
+                                                    <div class="stat-label">Tiempo Promedio</div>
+                                                </div>
+                                            </div>
+                                            <div class="performance-stat-card">
+                                                <div class="stat-icon">
+                                                    <i class="fas fa-shipping-fast"></i>
+                                                </div>
+                                                <div class="stat-info">
+                                                    <div class="stat-number" id="driverTotalDeliveries">0</div>
+                                                    <div class="stat-label">Entregas Totales</div>
+                                                </div>
+                                            </div>
+                                            <div class="performance-stat-card">
+                                                <div class="stat-icon">
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <div class="stat-info">
+                                                    <div class="stat-number" id="driverEfficiency">0%</div>
+                                                    <div class="stat-label">Eficiencia</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Delivery Times Table -->
+                                        <div class="performance-section">
+                                            <div class="section-header">
+                                                <h4>Historial de Tiempos de Entrega</h4>
+                                                <div class="performance-filters">
+                                                    <div class="filter-group">
+                                                        <label for="performanceTimeFilter">Filtrar por:</label>
+                                                        <select id="performanceTimeFilter" onchange="filterDriverPerformance()">
+                                                            <option value="all">Todos los tiempos</option>
+                                                            <option value="week">Última semana</option>
+                                                            <option value="month">Último mes</option>
+                                                            <option value="quarter">Últimos 3 meses</option>
+                                                            <option value="year">Último año</option>
+                                                            <option value="custom">Rango personalizado</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="filter-group custom-date-range" id="customDateRange" style="display: none;">
+                                                        <label for="startDate">Desde:</label>
+                                                        <input type="date" id="startDate" onchange="filterDriverPerformance()">
+                                                        <label for="endDate">Hasta:</label>
+                                                        <input type="date" id="endDate" onchange="filterDriverPerformance()">
+                                                    </div>
+                                                    <div class="filter-group">
+                                                        <label for="destinationFilter">Destino:</label>
+                                                        <select id="destinationFilter" onchange="filterDriverPerformance()">
+                                                            <option value="all">Todos los destinos</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="delivery-times-table">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Fecha</th>
+                                                            <th>Ruta</th>
+                                                            <th>Destinos</th>
+                                                            <th>Entregas</th>
+                                                            <th>Tiempo Total</th>
+                                                            <th>Tiempo por Entrega</th>
+                                                            <th>Rendimiento</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="driverDeliveryTimesTable">
+                                                        <!-- Dynamic content -->
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Performance Chart -->
+                                        <div class="performance-section">
+                                            <h4>Gráfica de Rendimiento</h4>
+                                            <div class="chart-container">
+                                                <canvas id="driverPerformanceChart" width="400" height="200"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Routes Screen (Frame 2) -->
+                    <div class="game-screen" id="activeRoutesScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToMenu()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <h3>Rutas Activas</h3>
+                            <button class="btn btn-primary" onclick="refreshActiveRoutes()" style="margin-left: auto;">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                        </div>
+
+                        <!-- Tabs for Active and Completed Routes -->
+                        <div class="routes-tabs">
+                            <button class="tab-btn active" onclick="switchRoutesTab('active')">
+                                <i class="fas fa-route"></i> Rutas Activas
+                            </button>
+                            <button class="tab-btn" onclick="switchRoutesTab('completed')">
+                                <i class="fas fa-flag-checkered"></i> Rutas Finalizadas
+                            </button>
+                        </div>
+
+                        <!-- Active Routes Section -->
+                        <div class="routes-section" id="activeRoutesSection">
+                            <div class="active-routes-container">
+                                <div class="routes-grid" id="activeRoutesGrid">
+                                    <!-- Dynamic Active Routes -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Completed Routes Section -->
+                        <div class="routes-section" id="completedRoutesSection" style="display: none;">
+                            <div class="completed-routes-container">
+                                <div class="section-header">
+                                    <h4>Rutas Disponibles para Regreso</h4>
+                                    <p>Selecciona una ruta finalizada para crear un viaje de regreso</p>
+                                </div>
+                                <div class="routes-grid" id="completedRoutesGrid">
+                                    <!-- Dynamic Completed Routes -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Route Map Screen (Frame 3 - Interaction) -->
+                    <div class="game-screen" id="routeMapScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToActiveRoutes()">
+                                <i class="fas fa-arrow-left"></i> Volver a Rutas
+                            </button>
+                            <h3 id="mapRouteTitle">Mapa de Ruta</h3>
+                            <div class="route-stats-header">
+                                <span id="mapTotalInvoices">Facturas: 0</span>
+                                <span id="mapTotalAmount">Monto: $0</span>
+                            </div>
+                        </div>
+
+                        <!-- Game Progress Bar -->
+                        <div class="game-progress-container mb-3">
+                            <div class="game-progress-info">
+                                <span class="gp-label"><i class="fas fa-gamepad"></i> Estado de la Misión</span>
+                                <span class="gp-percent" id="gameProgressPercent">0% Completado</span>
+                            </div>
+                            <div class="gp-bar-bg">
+                                <div class="gp-bar-fill" id="gameProgressBar" style="width: 0%"></div>
+                                <div class="gp-bar-glint"></div>
+                            </div>
+                        </div>
+
+                        <div class="map-view-container">
+                            <div id="venezuelaMap" class="venezuela-map-container">
+                                <button class="btn-fullscreen" onclick="toggleMapFullscreen()" title="Pantalla Completa"
+                                    style="z-index: 1000;">
+                                    <i class="fas fa-expand" id="iconFullscreen"></i>
+                                </button>
+                            </div>
+                            <div class="map-sidebar">
+                                <h4>Destinos de la Ruta</h4>
+                                <ul class="route-locations-list" id="routeLocationsList">
+                                    <!-- List of locations -->
+                                </ul>
+
+                                <div class="route-actions-spacer" style="margin-top: 20px;"></div>
+
+                                <button class="btn btn-warning btn-block mb-3" onclick="startEventSelection()"
+                                    id="btnReportEvent">
+                                    <i class="fas fa-exclamation-triangle"></i> Reportar Evento / Desvío
+                                </button>
+
+                                <div class="route-actions-footer">
+                                    <button class="btn btn-primary" onclick="concludeRoute()" id="btnConcludeRoute"
+                                        disabled>Concluir Ruta</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Route History Screen (Frame 4) -->
+                    <div class="game-screen" id="routeHistoryScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToMenu()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <h3>Historial de Misiones Completadas</h3>
+                        </div>
+
+                        <!-- History Tabs -->
+                        <div class="routes-tabs">
+                            <button class="tab-btn active" onclick="switchHistoryTab('routes')">
+                                <i class="fas fa-route"></i> Rutas Normales
+                            </button>
+                            <button class="tab-btn" onclick="switchHistoryTab('returns')">
+                                <i class="fas fa-undo"></i> Viajes de Regreso
+                            </button>
+                        </div>
+
+                        <!-- Routes History Section -->
+                        <div class="routes-section" id="routesHistorySection">
+                            <div class="active-routes-container">
+                                <div class="routes-grid" id="historyRoutesGrid">
+                                    <!-- Dynamic History Routes -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Returns History Section -->
+                        <div class="routes-section" id="returnsHistorySection" style="display: none;">
+                            <div class="returns-history-container">
+                                <div class="section-header">
+                                    <h4>Historial de Viajes de Regreso</h4>
+                                    <p>Registro completo de todos los regresos realizados</p>
+                                </div>
+                                <div class="routes-grid" id="returnsHistoryGrid">
+                                    <!-- Dynamic Return Trips History -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Management Screen (New) -->
+                    <div class="game-screen" id="transferManagementScreen" style="display: none;">
+                        <div class="screen-header">
+                            <button class="btn-back" onclick="backToMenu()">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                            <h3>Gestión de Facturas de Transferencia</h3>
+                        </div>
+
+                        <div class="transfer-mgmt-container"
+                            style="display: grid; grid-template-columns: 350px 1fr; gap: 20px;">
+                            <!-- Form Section -->
+                            <div class="transfer-form-panel">
+                                <div class="card" style="position: sticky; top: 20px;">
+                                    <h4 id="transferFormTitle">Registrar Factura</h4>
+                                    <form id="transferForm">
+                                        <input type="hidden" id="transferId">
+
+                                        <div class="form-group">
+                                            <label>Origen (Sucursal):</label>
+                                            <select id="transferOrigin" required>
+                                                <!-- Dynamic JS -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Destino (Sucursal):</label>
+                                            <select id="transferDestination" required>
+                                                <!-- Dynamic JS -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Nro. Factura:</label>
+                                            <input type="text" id="transferNumber" required placeholder="Ej. TRF-1005">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Monto ($):</label>
+                                            <input type="number" id="transferAmount" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Descripción:</label>
+                                            <textarea id="transferDesc" rows="2"></textarea>
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <button type="button" class="btn btn-secondary"
+                                                onclick="resetTransferForm()">Limpiar</button>
+                                            <button type="submit" class="btn btn-primary">Guardar</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- List Section -->
+                            <div class="transfer-list-panel">
+                                <!-- Filters -->
+                                <div class="filters-bar"
+                                    style="background: var(--card-bg); padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                                    <input type="text" id="filterTransferSearch" placeholder="Buscar por Nro, Origen..."
+                                        style="flex: 1; padding: 8px;">
+                                    <input type="date" id="filterTransferDate" style="padding: 8px;">
+                                    <select id="filterTransferStatus" style="padding: 8px;">
+                                        <option value="">Todos los Estados</option>
+                                        <option value="pending">Pendientes</option>
+                                        <option value="picked">En Ruta</option>
+                                        <option value="delivered">Entregadas</option>
+                                    </select>
+                                    <button class="btn btn-primary" onclick="loadTransferTable()"><i
+                                            class="fas fa-search"></i> Filtrar</button>
+                                </div>
+
+                                <div class="table-container">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Factura</th>
+                                                <th>Origen > Destino</th>
+                                                <th>Monto</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="transferTableBody">
+                                            <!-- Dynamic -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chofer -->
+    <div class="modal" id="choferModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="choferModalTitle">Nuevo Chofer</h3>
+                <span class="close" onclick="closeChoferModal()">&times;</span>
+            </div>
+            <form id="choferForm">
+                <input type="hidden" id="choferId">
+                <div class="form-group">
+                    <label for="choferNombre">Nombre:</label>
+                    <input type="text" id="choferNombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="choferApellido">Apellido:</label>
+                    <input type="text" id="choferApellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="choferCedula">Cédula:</label>
+                    <input type="text" id="choferCedula" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeChoferModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Vehiculo -->
+    <div class="modal" id="vehiculoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="vehiculoModalTitle">Nuevo Vehículo</h3>
+                <span class="close" onclick="closeVehiculoModal()">&times;</span>
+            </div>
+            <form id="vehiculoForm">
+                <input type="hidden" id="vehiculoId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculoPlaca">Placa:</label>
+                        <input type="text" id="vehiculoPlaca" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehiculoMarca">Marca:</label>
+                        <input type="text" id="vehiculoMarca" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculoModelo">Modelo:</label>
+                        <input type="text" id="vehiculoModelo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehiculoAno">Año:</label>
+                        <input type="number" id="vehiculoAno" min="1900" max="2030" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculoColor">Color:</label>
+                        <input type="text" id="vehiculoColor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehiculoTipo">Tipo:</label>
+                        <select id="vehiculoTipo" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="Camión">Camión</option>
+                            <option value="Camioneta">Camioneta</option>
+                            <option value="Furgón">Furgón</option>
+                            <option value="Motocicleta">Motocicleta</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculoKilometraje">Kilometraje Inicial:</label>
+                        <input type="number" id="vehiculoKilometraje" min="0" required>
+                        <small style="color: var(--text-secondary); font-size: 0.85rem;">KM al registrar el vehículo (no cambia)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehiculoKilometrajeActual">Kilometraje Actual:</label>
+                        <input type="number" id="vehiculoKilometrajeActual" min="0" step="0.01">
+                        <small style="color: var(--text-secondary); font-size: 0.85rem;">KM actual del vehículo (editable)</small>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehiculoChofer">Chofer:</label>
+                        <select id="vehiculoChofer" required>
+                            <option value="">Seleccionar chofer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <!-- Espacio vacío para mantener el grid -->
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeVehiculoModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Deshabilitar Chofer -->
+    <div class="modal" id="disableChoferModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="disableChoferModalTitle">Deshabilitar Chofer</h3>
+                <span class="close" onclick="closeDisableChoferModal()">&times;</span>
+            </div>
+            <form id="disableChoferForm">
+                <input type="hidden" id="disableChoferId">
+                <div class="form-group">
+                    <label for="choferDisableReason">Motivo de la deshabilitación:</label>
+                    <select id="choferDisableReason" required>
+                        <option value="">Seleccionar motivo</option>
+                        <option value="Licencia vencida">Licencia vencida</option>
+                        <option value="Incapacidad médica">Incapacidad médica</option>
+                        <option value="Vacaciones">Vacaciones</option>
+                        <option value="Suspensión disciplinaria">Suspensión disciplinaria</option>
+                        <option value="Renuncia">Renuncia</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group" id="otherReasonGroup" style="display: none;">
+                    <label for="choferOtherReason">Especificar otro motivo:</label>
+                    <textarea id="choferOtherReason" rows="3" placeholder="Describa el motivo..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeDisableChoferModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Deshabilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Deshabilitar Vehículo -->
+    <div class="modal" id="disableVehiculoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="disableVehiculoModalTitle">Deshabilitar Vehículo</h3>
+                <span class="close" onclick="closeDisableVehiculoModal()">&times;</span>
+            </div>
+            <form id="disableVehiculoForm">
+                <input type="hidden" id="disableVehiculoId">
+                <div class="form-group">
+                    <label for="vehiculoDisableReason">Motivo de la deshabilitación:</label>
+                    <select id="vehiculoDisableReason" required>
+                        <option value="">Seleccionar motivo</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Reparación">Reparación</option>
+                        <option value="Accidente">Accidente</option>
+                        <option value="Revisión técnica vencida">Revisión técnica vencida</option>
+                        <option value="Seguro vencido">Seguro vencido</option>
+                        <option value="Fuera de servicio">Fuera de servicio</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group" id="otherVehiculoReasonGroup" style="display: none;">
+                    <label for="vehiculoOtherReason">Especificar otro motivo:</label>
+                    <textarea id="vehiculoOtherReason" rows="3" placeholder="Describa el motivo..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeDisableVehiculoModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Deshabilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Asignar Vehículo a Chofer -->
+    <div class="modal" id="assignVehicleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="assignVehicleModalTitle">Asignar Vehículo</h3>
+                <span class="close" onclick="closeAssignVehicleModal()">&times;</span>
+            </div>
+            <form id="assignVehicleForm">
+                <input type="hidden" id="assignChoferId">
+                <div class="form-group">
+                    <label for="choferInfo">Chofer:</label>
+                    <input type="text" id="choferInfo" readonly class="readonly-input">
+                </div>
+                <div class="form-group">
+                    <label for="vehicleSelect">Seleccionar Vehículo:</label>
+                    <select id="vehicleSelect" required>
+                        <option value="">Seleccionar vehículo disponible</option>
+                    </select>
+                </div>
+                <div class="vehicle-info" id="vehicleInfo" style="display: none;">
+                    <h4>Información del Vehículo:</h4>
+                    <div class="vehicle-details">
+                        <p><strong>Marca:</strong> <span id="vehicleMarca"></span></p>
+                        <p><strong>Modelo:</strong> <span id="vehicleModelo"></span></p>
+                        <p><strong>Año:</strong> <span id="vehicleAno"></span></p>
+                        <p><strong>Color:</strong> <span id="vehicleColor"></span></p>
+                        <p><strong>Tipo:</strong> <span id="vehicleTipo"></span></p>
+                        <p><strong>Kilometraje:</strong> <span id="vehicleKilometraje"></span> km</p>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeAssignVehicleModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Asignar Vehículo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Create Route / Add Invoices -->
+    <div class="modal" id="createRouteModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Asignar Ruta a Vehículo</h3>
+                <span class="close" onclick="closeCreateRouteModal()">&times;</span>
+            </div>
+            <form id="createRouteForm">
+                <input type="hidden" id="routeVehicleId">
+
+                <div class="route-vehicle-summary">
+                    <!-- Dynamic summary -->
+                    <h4 id="routeVehicleTitle">Vehículo: PLACA (Chofer)</h4>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hora de Salida:</label>
+                        <input type="datetime-local" id="routeDepartureTime" required>
+                    </div>
+                </div>
+
+                <!-- Locations & Invoices Section -->
+                <div class="invoices-section">
+                    <h4>Asignación de Ubicaciones y Facturas</h4>
+                    <div class="add-invoice-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ubicación:</label>
+                                <select id="invoiceLocation">
+                                    <option value="">-- Seleccionar --</option>
+                                    <option value="Elorza">Elorza</option>
+                                    <option value="Bruzual">Bruzual</option>
+                                    <option value="Mantecal">Mantecal</option>
+                                    <option value="El Saman">El Saman</option>
+                                    <option value="Achaguas">Achaguas</option>
+                                    <option value="San Fernando 1">San Fernando 1</option>
+                                    <option value="San Fernando 2">San Fernando 2</option>
+                                    <option value="San Fernando 3">San Fernando 3</option>
+                                    <option value="Camaguan">Camaguan</option>
+                                    <option value="Calabozo">Calabozo</option>
+                                    <option value="San Juan de los Morros 1">San Juan de los Morros 1</option>
+                                    <option value="San Juan de los Morros 2">San Juan de los Morros 2</option>
+                                    <option value="San sebastia">San sebastia</option>
+                                    <option value="Altagracia">Altagracia</option>
+                                    <option value="El sombrero">El sombrero</option>
+                                    <option value="Valle la Pascua 1">Valle la Pascua 1</option>
+                                    <option value="Valle la Pascua 2">Valle la Pascua 2</option>
+                                    <option value="Zaraza">Zaraza</option>
+                                    <option value="Pariaguan">Pariaguan</option>
+                                    <option value="Anaco">Anaco</option>
+                                    <option value="Aragua Barcelona">Aragua Barcelona</option>
+                                    <option value="Cantaura">Cantaura</option>
+                                    <option value="Punta de mata">Punta de mata</option>
+                                    <option value="Maracay">Maracay</option>
+                                    <option value="Guacara">Guacara</option>
+                                    <option value="Tocuyito">Tocuyito</option>
+                                    <option value="Tinaquillo">Tinaquillo</option>
+                                    <option value="San carlos">San carlos</option>
+                                    <option value="Turen">Turen</option>
+                                    <option value="Carora">Carora</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Nro. Factura:</label>
+                                <input type="text" id="invoiceNumber" placeholder="ej. FAC-001">
+                            </div>
+                            <div class="form-group">
+                                <label>Monto ($):</label>
+                                <input type="number" id="invoiceAmount" step="0.01" min="0">
+                            </div>
+                            <div class="form-group"
+                                style="grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: -10px; margin-bottom: 10px;">
+                                <input type="checkbox" id="includeBaseInRoute" checked style="width: auto; margin: 0;">
+                                <label for="includeBaseInRoute"
+                                    style="margin: 0; font-size: 0.9em; color: var(--text-secondary);">Incluir Salida
+                                    desde Centro de Distribución</label>
+                                <span id="distributionCenterStatus" style="margin-left: 10px; font-size: 0.8em; color: var(--blue);">
+                                    <i class="fas fa-warehouse"></i> <span id="distributionCenterName">Verificando...</span>
+                                </span>
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: flex-end;">
+                                <button type="button" class="btn btn-success" onclick="addInvoiceTemp()">
+                                    <i class="fas fa-plus"></i> Añadir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temporary List -->
+                    <div class="temp-invoices-list">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ubicación</th>
+                                    <th>Factura</th>
+                                    <th>Monto</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tempInvoicesTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2" style="text-align: right; font-weight: bold;">Total:</td>
+                                    <td id="tempTotalAmount" style="font-weight: bold;">$0.00</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" id="tempTotalDistance"
+                                        style="text-align: right; color: #666; font-size: 0.9em; padding-top: 5px;">
+                                        Lineal: 0 km
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Transfer Opportunities (Inside Modal) -->
+                <div class="transfer-section" id="transferSectionModal"
+                    style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px; display: none;">
+                    <h4 style="color: #d97706;"><i class="fas fa-box-open"></i> Oportunidades de Transferencia
+                        (Detectadas)</h4>
+                    <div id="transferGridModal" class="transfer-grid-modal"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateRouteModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Ruta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Delivery -->
+    <div class="modal" id="deliveryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Entrega en <span id="deliveryLocationName">Ubicación</span></h3>
+                <span class="close" onclick="closeDeliveryModal()">&times;</span>
+            </div>
+            <form id="deliveryForm">
+                <input type="hidden" id="deliveryRouteId">
+                <input type="hidden" id="deliveryLocationIndex">
+
+                <p class="delivery-instructions">Seleccione las facturas a entregar:</p>
+                <div class="form-group">
+                    <div id="deliveryInvoiceList" class="invoice-checkbox-list">
+                        <!-- Dynamic checkboxes -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeliveryModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Confirmar Entrega</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Reportar Evento (NEW) -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reportar Evento / Desvío</h3>
+                <span class="close" onclick="closeEventModal()">&times;</span>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label>Tipo de Evento:</label>
+                    <select id="eventType" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="Descanso">Descanso</option>
+                        <option value="Avería">Avería Mecánica</option>
+                        <option value="Accidente">Accidente</option>
+                        <option value="Imprevisto">Imprevisto</option>
+                    </select>
+                </div>
+
+                <!-- Fields for Descanso -->
+                <div id="restFields" class="event-fields" style="display:none;">
+                    <div class="form-group">
+                        <label>Nombre del Establecimiento (Opcional):</label>
+                        <input type="text" id="restPlaceName" placeholder="Ej. Parador Turístico...">
+                    </div>
+                </div>
+
+                <!-- Fields for Avería/Imprevisto -->
+                <div id="descFields" class="event-fields" style="display:none;">
+                    <div class="form-group">
+                        <label>Descripción:</label>
+                        <textarea id="eventDescription" rows="3" placeholder="Describa el detalle..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Fields for Accidente -->
+                <div id="accidentFields" class="event-fields" style="display:none;">
+                    <div class="form-group">
+                        <label>Estimado de Perdida ($):</label>
+                        <input type="number" id="accidentLoss" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--danger-color); font-weight: bold;">Acción Requerida:</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="accidentAction" value="continue" checked>
+                                Continuar Ruta (Retraso)
+                            </label>
+                            <label>
+                                <input type="radio" name="accidentAction" value="reassign">
+                                Cancelar y Reasignar Ruta
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEventModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-warning">Registrar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Configurar Regreso -->
+    <div class="modal" id="returnTripModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Configurar Viaje de Regreso</h3>
+                <span class="close" onclick="closeReturnTripModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="return-trip-config">
+                    <div class="route-info-section">
+                        <h4>Información de la Ruta Original</h4>
+                        <div class="original-route-info">
+                            <div class="info-item">
+                                <span class="label">Ruta:</span>
+                                <span id="originalRouteId">#0000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Vehículo:</span>
+                                <span id="originalVehicle">---</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Chofer:</span>
+                                <span id="originalDriver">---</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Ubicaciones Visitadas:</span>
+                                <span id="originalLocationsCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="return-config-section">
+                        <h4>Configuración del Regreso</h4>
+                        
+                        <!-- Route Type Selection -->
+                        <div class="route-type-selection">
+                            <h5>Tipo de Regreso</h5>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="returnType" value="original" checked onchange="toggleReturnOptions()">
+                                    <span class="radio-label">Usar ubicaciones de la ruta original</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="returnType" value="custom" onchange="toggleReturnOptions()">
+                                    <span class="radio-label">Seleccionar nuevas ubicaciones</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Original Route Options -->
+                        <div id="originalRouteOptions" class="route-options">
+                            <div class="config-grid">
+                                <div class="config-item">
+                                    <label for="returnStartLocation">Punto de Salida:</label>
+                                    <select id="returnStartLocation" required>
+                                        <option value="">Seleccionar ubicación...</option>
+                                    </select>
+                                </div>
+                                <div class="config-item">
+                                    <label for="returnEndLocation">Punto de Llegada:</label>
+                                    <select id="returnEndLocation" required>
+                                        <option value="">Seleccionar ubicación...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Route Options -->
+                        <div id="customRouteOptions" class="route-options" style="display: none;">
+                            <div class="custom-locations-section">
+                                <h5>Ubicaciones Personalizadas</h5>
+                                <div class="location-builder">
+                                    <div class="config-grid">
+                                        <div class="config-item">
+                                            <label for="customStartLocation">Punto de Salida:</label>
+                                            <select id="customStartLocation">
+                                                <option value="">Seleccionar ubicación...</option>
+                                            </select>
+                                        </div>
+                                        <div class="config-item">
+                                            <label for="customEndLocation">Punto de Llegada:</label>
+                                            <select id="customEndLocation">
+                                                <option value="">Seleccionar ubicación...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="intermediate-locations">
+                                        <div class="section-header-small">
+                                            <h6>Ubicaciones Intermedias (Opcional)</h6>
+                                            <button type="button" class="btn btn-sm btn-secondary" onclick="addIntermediateLocation()">
+                                                <i class="fas fa-plus"></i> Agregar Ubicación
+                                            </button>
+                                        </div>
+                                        <div id="intermediateLocationsList">
+                                            <!-- Dynamic intermediate locations -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New Invoices Section -->
+                        <div class="new-invoices-section">
+                            <div class="section-header-small">
+                                <h5>Facturas para el Regreso</h5>
+                                <button type="button" class="btn btn-sm btn-primary" onclick="openNewInvoiceModal()">
+                                    <i class="fas fa-plus"></i> Agregar Nueva Factura
+                                </button>
+                            </div>
+                            
+                            <div class="invoices-tabs">
+                                <button type="button" class="invoice-tab-btn active" onclick="switchInvoiceTab('existing')">
+                                    Facturas Existentes
+                                </button>
+                                <button type="button" class="invoice-tab-btn" onclick="switchInvoiceTab('new')">
+                                    Nuevas Facturas
+                                </button>
+                            </div>
+
+                            <!-- Existing Invoices -->
+                            <div id="existingInvoicesTab" class="invoice-tab-content">
+                                <div class="available-invoices">
+                                    <div class="invoice-search">
+                                        <input type="text" id="invoiceSearch" placeholder="Buscar facturas disponibles...">
+                                        <button type="button" class="btn btn-secondary" onclick="searchAvailableInvoices()">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invoices-list" id="availableInvoicesList">
+                                        <!-- Dynamic invoices -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- New Invoices -->
+                            <div id="newInvoicesTab" class="invoice-tab-content" style="display: none;">
+                                <div class="new-invoices-list" id="newInvoicesList">
+                                    <p class="no-invoices">No hay facturas nuevas agregadas</p>
+                                </div>
+                            </div>
+
+                            <div class="selected-invoices">
+                                <h6>Facturas Seleccionadas</h6>
+                                <div class="selected-invoices-list" id="selectedInvoicesList">
+                                    <p class="no-invoices">No hay facturas seleccionadas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="distance-preview">
+                            <h5>Vista Previa de Distancias</h5>
+                            <div class="preview-container">
+                                <div class="distance-info">
+                                    <div class="distance-item">
+                                        <span class="label">Distancia Lineal:</span>
+                                        <span id="previewLinearDistance">-- km</span>
+                                    </div>
+                                    <div class="distance-item">
+                                        <span class="label">Distancia OSRM:</span>
+                                        <span id="previewOsrmDistance">-- km</span>
+                                    </div>
+                                    <div class="distance-item">
+                                        <span class="label">Tiempo Estimado:</span>
+                                        <span id="previewEstimatedTime">-- min</span>
+                                    </div>
+                                </div>
+                                <div class="preview-map-container">
+                                    <div id="returnPreviewMap" style="height: 300px; width: 100%; border-radius: 8px;"></div>
+                                    <div class="preview-map-legend">
+                                        <div class="legend-item">
+                                            <div class="legend-line linear"></div>
+                                            <span>Distancia Lineal (recta)</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-line osrm"></div>
+                                            <span>Ruta OSRM (carreteras)</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-marker start"></div>
+                                            <span>Punto de Salida</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-marker end"></div>
+                                            <span>Punto de Llegada</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-marker delivery"></div>
+                                            <span>Ubicaciones de Entrega</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeReturnTripModal()">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="createReturnTrip()">Crear Viaje de Regreso</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nueva Factura -->
+    <div class="modal" id="newInvoiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Nueva Factura</h3>
+                <span class="close" onclick="closeNewInvoiceModal()">&times;</span>
+            </div>
+            <form id="newInvoiceForm">
+                <div class="form-group">
+                    <label for="newInvoiceNumber">Número de Factura:</label>
+                    <input type="text" id="newInvoiceNumber" required placeholder="Ej: FAC-001">
+                </div>
+                <div class="form-group">
+                    <label for="newInvoiceLocation">Ubicación de Entrega:</label>
+                    <select id="newInvoiceLocation" required>
+                        <option value="">Seleccionar ubicación...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="newInvoiceAmount">Monto ($):</label>
+                    <input type="number" id="newInvoiceAmount" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="newInvoiceDescription">Descripción (Opcional):</label>
+                    <textarea id="newInvoiceDescription" rows="3" placeholder="Descripción de la mercancía..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeNewInvoiceModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Agregar Factura</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Mapa de Regreso -->
+    <div class="modal" id="returnTripMapModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Viaje de Regreso - <span id="returnTripTitle">Ruta #0000</span></h3>
+                <span class="close" onclick="closeReturnTripMapModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="return-trip-map-container">
+                    <div class="return-map-section">
+                        <div id="returnTripMap" style="height: 400px; width: 100%;"></div>
+                    </div>
+                    <div class="return-info-section">
+                        <div class="trip-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-route"></i>
+                                <span class="label">Distancia Total:</span>
+                                <span id="returnTotalDistance">-- km</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <span class="label">Tiempo Estimado:</span>
+                                <span id="returnEstimatedTime">-- min</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-shipping-fast"></i>
+                                <span class="label">Entregas:</span>
+                                <span id="returnDeliveriesCount">0</span>
+                            </div>
+                        </div>
+
+                        <div class="return-locations-list">
+                            <h5>Ubicaciones del Regreso</h5>
+                            <ul id="returnLocationsList">
+                                <!-- Dynamic locations -->
+                            </ul>
+                        </div>
+
+                        <div class="return-actions">
+                            <button type="button" class="btn btn-success" onclick="completeReturnTrip()">
+                                <i class="fas fa-flag-checkered"></i> Finalizar Regreso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Resumen Final (NEW) -->
+    <div class="modal" id="summaryModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Resumen de Ruta Completada</h3>
+                <span class="close" onclick="closeSummaryModal()">&times;</span>
+            </div>
+            <div class="summary-content">
+                <div class="summary-stats">
+                    <div class="stat-box">
+                        <span class="label">Tiempo Total</span>
+                        <span class="value" id="summaryTotalTime">00h 00m</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Total Entregado</span>
+                        <span class="value" id="summaryTotalAmount">$0.00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Eventos</span>
+                        <span class="value" id="summaryEventCount">0</span>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 20px;">Línea de Tiempo</h4>
+                <div class="timeline-container" id="summaryTimeline">
+                    <!-- Timeline items generated here -->
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="closeSummaryModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <!-- History Detail Modal (Cyberpunk/Titanio Dashboard) -->
+    <div id="routeHistoryDetailModal" class="modal">
+        <div class="modal-content titanio-dashboard">
+            <!-- Header -->
+            <div class="titanio-header">
+                <div class="header-left">
+                    <h2 class="neon-text" id="titanioVehicleTitle">VEHICLE: "IRONHAULER" MK. II</h2>
+                </div>
+                <div class="header-center">
+                    <h1 class="titanio-brand">TITANIO</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn-close-titanio" onclick="closeHistoryDetailModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="titanio-grid">
+                <!-- Vehicle & Driver Section -->
+                <div class="section-vehicle">
+                    <div class="vehicle-display">
+                        <div class="vehicle-image-placeholder">
+                            <i class="fas fa-truck-moving"></i>
+                        </div>
+                        <div class="vehicle-stats-overlay">
+                            <div class="stat-row" id="speedStatRow" title="Velocidad promedio calculada basada en distancia recorrida y tiempo total">
+                                <span class="label">VELOCIDAD</span>
+                                <span class="speed-value" id="titanioSpeedValue">0 km/h</span>
+                                <span class="bar"><span id="titanioSpeedBar" style="width: 0%; background: linear-gradient(90deg, #10b981, #34d399);"></span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="driver-display">
+                        <div class="driver-portrait">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <div class="driver-info">
+                            <h3 id="titanioDriverName">DRIVER: "CAPTAIN" JOE</h3>
+                            <span class="rank">TRANSPORTISTA ÉLITE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section (Split: Real Map + Schematic) -->
+                <div class="section-map">
+                    <h3 class="section-title" style="margin-bottom: 15px;">VISUALIZACIÓN DE RUTA</h3>
+                    <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 15px; height: calc(100% - 45px);">
+                        <!-- Interactive Real Map -->
+                        <div
+                            style="position: relative; border: 1px solid var(--cyber-border); border-radius: 8px; overflow: hidden;">
+                            <div id="titanioRealMap" style="width: 100%; height: 100%; min-height: 250px;"></div>
+                        </div>
+                        <!-- Schematic Map -->
+                        <div
+                            style="position: relative; border: 1px solid var(--cyber-border); border-radius: 8px; overflow: hidden;">
+                            <div class="schematic-map-container" id="titanioSchematicMap">
+                                <!-- CSS Grid/Flex based schematic connected nodes generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manifest Section -->
+                <div class="section-manifest">
+                    <h3 class="section-title">MANIFIESTO DE MERCANCÍA</h3>
+                    <div class="manifest-header">
+                        <span id="titanioInvoiceNo">INVOICE NO: GE-2023-00789</span>
+                    </div>
+                    <ul class="manifest-list" id="titanioManifestList">
+                        <!-- <li><span>ITEM 01</span><span class="status">DELIVERED</span></li> -->
+                    </ul>
+                </div>
+
+                <!-- Route Stats Section -->
+                <div class="section-stats">
+                    <h3 class="section-title">RUTAS ASIGNADAS: <span id="titanioRouteCount">3</span></h3>
+                    <ul class="route-list-summary" id="titanioRouteListSummary">
+                        <!-- 1. DOWNTOWN SHOPS -->
+                    </ul>
+
+                    <div style="display: flex; gap: 15px;">
+                        <div class="delivery-timer-dial">
+                            <div class="dial-ring"></div>
+                            <div class="dial-content">
+                                <span class="label">TIEMPO DE ENTREGA</span>
+                                <span class="time-value neon-green" id="titanioDeliveryTime">00:45:32</span>
+                                <div id="titanioTimeDetails"></div>
+                            </div>
+                        </div>
+                        <div class="delivery-timer-dial">
+                            <div class="dial-ring" style="border-right-color: var(--cyber-accent);"></div>
+                            <div class="dial-content">
+                                <span class="label">DISTANCIA TOTAL</span>
+                                <span class="time-value neon-blue" id="titanioTotalDistance">0.0 KM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Times Button -->
+                    <div style="margin-top: 15px; text-align: center;">
+                        <button class="btn-edit-times" onclick="openEditTimesModal()" title="Editar fecha y hora de inicio/fin">
+                            <i class="fas fa-edit"></i> EDITAR TIEMPOS
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="titanio-footer">
+                <button class="btn-titanio" onclick="closeHistoryDetailModal()">CERRAR TERMINAL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Times Modal -->
+    <div id="editTimesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Tiempos de Ruta</h3>
+                <button class="btn-close" onclick="closeEditTimesModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-times-info">
+                    <p><strong>Ruta:</strong> <span id="editTimesRouteInfo">Ruta #1234</span></p>
+                    <p class="warning-text">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Los cambios afectarán los cálculos de velocidad, reportes PDF y análisis de rendimiento.
+                    </p>
+                    <p class="info-text">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Nota:</strong> Si la ruta cruzó la medianoche, asegúrese de que la fecha de fin sea el día siguiente.
+                    </p>
+                </div>
+
+                <form id="editTimesForm" onsubmit="handleEditTimesSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editStartDate">Fecha de Inicio</label>
+                            <input type="date" id="editStartDate" name="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editStartTime">Hora de Inicio</label>
+                            <input type="time" id="editStartTime" name="startTime" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEndDate">Fecha de Fin</label>
+                            <input type="date" id="editEndDate" name="endDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEndTime">Hora de Fin</label>
+                            <input type="time" id="editEndTime" name="endTime" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editReason">Motivo de la Edición (Opcional)</label>
+                        <textarea id="editReason" name="reason" rows="3" placeholder="Ej: Corrección de datos, ajuste por parada no registrada, etc."></textarea>
+                    </div>
+
+                    <!-- Time Validation Feedback -->
+                    <div id="timeValidation" class="time-validation">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span id="timeValidationMessage">Mensaje de validación</span>
+                    </div>
+
+                    <!-- Helper Buttons -->
+                    <div class="helper-buttons" style="margin: 15px 0; text-align: center;">
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="suggestCrossMidnightFix()" title="Ajustar automáticamente para rutas que cruzan medianoche">
+                            <i class="fas fa-moon"></i> Ajustar Medianoche
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="resetToOriginalTimes()" title="Restaurar a tiempos originales">
+                            <i class="fas fa-undo"></i> Restaurar Original
+                        </button>
+                    </div>
+
+                    <div class="time-comparison" id="timeComparison" style="display: none;">
+                        <h4>Comparación de Tiempos</h4>
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <span class="label">Tiempo Original:</span>
+                                <span class="value" id="originalDuration">--</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Tiempo Nuevo:</span>
+                                <span class="value" id="newDuration">--</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Diferencia:</span>
+                                <span class="value" id="timeDifference">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeEditTimesModal()">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/admin_auth.js"></script>
+    <script src="assets/js/admin_users.js"></script>
+
+    <!-- Google Sheets Import Modal (Reverse Polling) -->
+    <div id="googleSheetsModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3><i class="fab fa-google"></i> Sistema de Registro Automático - Google Sheets</h3>
+                <span class="close" onclick="closeGoogleSheetsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Configuration Status Section -->
+                <div id="configurationStatus" class="config-status-section">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando estado de configuración...
+                    </div>
+                </div>
+                
+                <!-- Configuration Form (Hidden by default) -->
+                <div id="configurationForm" class="config-form-section" style="display: none;">
+                    <!-- Form will be populated by JavaScript -->
+                </div>
+                
+                <!-- Google Form Section -->
+                <div class="google-form-section">
+                    <div class="info-card">
+                        <h4><i class="fas fa-info-circle"></i> ¿Cómo funciona el sistema automático?</h4>
+                        <div class="process-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <strong>Formulario Google</strong><br>
+                                    Los usuarios llenan el formulario desde cualquier dispositivo
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <strong>Google Sheets</strong><br>
+                                    Los datos se guardan automáticamente en Google Sheets
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <strong>Reverse Polling</strong><br>
+                                    El sistema consulta Google Sheets cada 2 minutos
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <strong>Base de Datos Local</strong><br>
+                                    Los datos válidos se importan automáticamente
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-link-card">
+                        <h4><i class="fas fa-external-link-alt"></i> Formulario de Registro</h4>
+                        <p>Comparte este enlace para que registren nuevos choferes:</p>
+                        <div class="link-container">
+                            <input type="text" id="googleFormLink" readonly 
+                                   value="https://forms.gle/G6J4x7t6aR4ft47o8" 
+                                   class="form-link-input">
+                            <button class="btn btn-secondary" onclick="copyFormLink()">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                            <button class="btn btn-primary" onclick="openGoogleForm()">
+                                <i class="fas fa-external-link-alt"></i> Abrir Formulario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sync Results Section -->
+                <div id="syncResults" class="sync-results" style="display: none;">
+                    <h4><i class="fas fa-chart-bar"></i> Resultados de Sincronización</h4>
+                    <div id="syncSummary"></div>
+                    <div id="syncDetails" class="sync-details"></div>
+                </div>
+                
+                <!-- Manual Import Section (Fallback) -->
+                <div class="manual-import-section">
+                    <details>
+                        <summary><h4><i class="fas fa-upload"></i> Importación Manual (Alternativa)</h4></summary>
+                        <div class="import-controls">
+                            <p>Si necesitas importar datos manualmente, pega aquí los datos en formato JSON:</p>
+                            <textarea id="manualImportData" placeholder='[{"nombre":"Juan","apellido":"Pérez","cedula":"12345678"}]' 
+                                      rows="4" class="manual-import-textarea"></textarea>
+                            <div class="import-actions">
+                                <button class="btn btn-success" onclick="importManualData()">
+                                    <i class="fas fa-upload"></i> Importar Datos
+                                </button>
+                                <button class="btn btn-info" onclick="validateImportData()">
+                                    <i class="fas fa-check"></i> Validar Datos
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="importResults" class="import-results" style="display: none;">
+                            <h4><i class="fas fa-chart-bar"></i> Resultados de Importación Manual</h4>
+                            <div id="importSummary"></div>
+                            <div id="importDetails"></div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Configuración de Entregas -->
+    <div id="entregasConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-truck"></i> Configuración de Confirmación de Entregas</h3>
+                <span class="close" onclick="closeEntregasConfig()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="entregasConfigStatus"></div>
+                
+                <form onsubmit="configureEntregas(event)" class="config-form">
+                    <div class="form-group">
+                        <label for="entregasSheetsId">
+                            <i class="fas fa-table"></i> Google Sheets ID:
+                        </label>
+                        <input type="text" id="entregasSheetsId" 
+                               placeholder="ID de la hoja de cálculo" required>
+                        <small>El ID está en la URL: docs.google.com/spreadsheets/d/<strong>ID_AQUI</strong>/edit</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="entregasApiKey">
+                            <i class="fas fa-key"></i> API Key:
+                        </label>
+                        <input type="text" id="entregasApiKey" 
+                               placeholder="Tu Google API Key" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="entregasSheetRange">
+                            <i class="fas fa-table"></i> Rango de datos:
+                        </label>
+                        <input type="text" id="entregasSheetRange" 
+                               value="Confirmaciones Entregas!A:F" 
+                               placeholder="Confirmaciones Entregas!A:F">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Guardar Configuración
+                        </button>
+                        <button type="button" class="btn btn-info" onclick="testEntregasConnection()">
+                            <i class="fas fa-plug"></i> Probar Conexión
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="sync-controls">
+                    <h4><i class="fas fa-sync"></i> Sincronización</h4>
+                    <div id="entregasAutoSyncStatus" class="sync-status">
+                        <i class="fas fa-circle" style="color: #6b7280;"></i> Auto-sync inactivo
+                    </div>
+                    <div class="sync-buttons">
+                        <button class="btn btn-success" onclick="syncEntregasNow()">
+                            <i class="fas fa-sync"></i> Sincronizar Ahora
+                        </button>
+                        <button id="startEntregasAutoSync" class="btn btn-primary" onclick="startEntregasAutoSync()">
+                            <i class="fas fa-play"></i> Iniciar Auto-Sync (1 min)
+                        </button>
+                        <button id="stopEntregasAutoSync" class="btn btn-danger" onclick="stopEntregasAutoSync()" disabled>
+                            <i class="fas fa-stop"></i> Detener Auto-Sync
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Users Module -->
+        <div class="module" id="admin-users">
+            <div class="module-header">
+                <h2><i class="fas fa-user-shield"></i> Usuarios Administradores</h2>
+                <p>Gestión de usuarios con acceso al sistema</p>
+            </div>
+
+            <div class="module-content">
+                <div class="module-actions">
+                    <button class="btn btn-primary" onclick="openAddAdminUserModal()">
+                        <i class="fas fa-user-plus"></i> Agregar Usuario
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Nombre Completo</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Último Login</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: #667eea;"></i>
+                                    <p style="margin-top: 10px;">Cargando usuarios...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Kilometraje Module -->
+        <div class="module" id="historial-kilometraje">
+            <div class="module-header">
+                <h2><i class="fas fa-history"></i> Historial de Kilometraje por Vehículo</h2>
+                <p>Consulta el historial de rutas completadas y kilometraje acumulado de cada vehículo</p>
+            </div>
+
+            <div class="module-content">
+                <!-- Selector de Vehículo -->
+                <div class="filter-section" style="margin-bottom: 30px;">
+                    <div class="form-group" style="max-width: 400px;">
+                        <label for="vehiculoHistorialSelect">
+                            <i class="fas fa-car"></i> Seleccionar Vehículo
+                        </label>
+                        <select id="vehiculoHistorialSelect" onchange="loadVehiculoHistorial()">
+                            <option value="">-- Seleccione un vehículo --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Información del Vehículo -->
+                <div id="vehiculoInfoCard" style="display: none;">
+                    <div class="info-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                            <div>
+                                <h3 style="margin: 0 0 10px 0; font-size: 24px;">
+                                    <i class="fas fa-truck"></i> <span id="vehiculoPlaca">---</span>
+                                </h3>
+                                <p style="margin: 0; opacity: 0.9;">
+                                    <i class="fas fa-tag"></i> Tipo: <span id="vehiculoTipo">---</span>
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">Kilometraje Actual</div>
+                                <div style="font-size: 32px; font-weight: 700;">
+                                    <span id="vehiculoKmActual">0.00</span> km
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estadísticas -->
+                    <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                        <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <div style="color: #666; font-size: 14px; margin-bottom: 5px;">
+                                <i class="fas fa-route"></i> Total de Rutas
+                            </div>
+                            <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+                                <span id="totalRutas">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <div style="color: #666; font-size: 14px; margin-bottom: 5px;">
+                                <i class="fas fa-tachometer-alt"></i> KM Inicial
+                            </div>
+                            <div style="font-size: 28px; font-weight: 700; color: #4caf50;">
+                                <span id="kmInicial">0.00</span> km
+                            </div>
+                        </div>
+                        <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <div style="color: #666; font-size: 14px; margin-bottom: 5px;">
+                                <i class="fas fa-plus-circle"></i> KM Acumulado
+                            </div>
+                            <div style="font-size: 28px; font-weight: 700; color: #ff9800;">
+                                <span id="kmAcumulado">0.00</span> km
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Rutas -->
+                    <div class="rutas-historial-container" id="rutasHistorialContainer">
+                        <!-- Se llenará dinámicamente con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando no hay vehículo seleccionado -->
+                <div id="noVehiculoSelected" style="text-align: center; padding: 60px 20px; color: #999;">
+                    <i class="fas fa-car" style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;"></i>
+                    <h3 style="color: #666;">Selecciona un vehículo para ver su historial</h3>
+                    <p>Elige un vehículo del menú desplegable para consultar su historial de rutas y kilometraje</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- End of .main -->
+
+    <!-- Modal de PIN de Ruta -->
+    <div id="routePinModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> PIN de Ruta para Confirmación de Entregas</h3>
+                <span class="close" onclick="closeRoutePinModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="pin-display-section">
+                    <h4>PIN de la Ruta:</h4>
+                    <div class="pin-display">
+                        <span id="routePinDisplay" class="pin-number">----</span>
+                        <button class="btn btn-secondary" onclick="copyRoutePin()">
+                            <i class="fas fa-copy"></i> Copiar PIN
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="routePinInfo" class="route-pin-info">
+                    <!-- Se llenará con JavaScript -->
+                </div>
+                
+                <div class="form-link-section">
+                    <h4><i class="fas fa-mobile-alt"></i> Formulario para el Conductor:</h4>
+                    <p>Comparte este enlace con el conductor para que confirme las entregas:</p>
+                    <div class="link-container">
+                        <input type="text" id="routeFormLink" readonly 
+                               value="https://forms.gle/TU_FORM_ENTREGAS_AQUI" 
+                               class="form-link-input">
+                        <button class="btn btn-primary" onclick="copyEntregasFormLink()">
+                            <i class="fas fa-copy"></i> Copiar Enlace
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="pin-instructions-box">
+                    <h4><i class="fas fa-info-circle"></i> Instrucciones para el Conductor:</h4>
+                    <ol>
+                        <li>Abrir el formulario en el celular o tablet</li>
+                        <li>Ingresar el PIN de la ruta: <strong id="pinInstructions">----</strong></li>
+                        <li>Seleccionar la ubicación donde realizó la entrega</li>
+                        <li>Marcar las facturas entregadas</li>
+                        <li>Enviar el formulario</li>
+                        <li>Las entregas se sincronizarán automáticamente cada 1 minuto</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End of routePinModal -->
+
+    <!-- Modal Admin User -->
+    <div class="modal" id="adminUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-user-shield"></i>
+                <h3 id="adminUserModalTitle">Nuevo Usuario Administrador</h3>
+                <span class="close" onclick="closeAdminUserModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="adminUserForm">
+                    <input type="hidden" id="adminUserId">
+                    
+                    <div class="form-group">
+                        <label for="adminUsername">Usuario *</label>
+                        <input type="text" id="adminUsername" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminFullName">Nombre Completo *</label>
+                        <input type="text" id="adminFullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword">Contraseña <span id="passwordRequired">*</span></label>
+                        <input type="password" id="adminPassword">
+                        <small style="color: #666;">Mínimo 6 caracteres. Dejar en blanco para mantener la actual (al editar)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminRole">Rol *</label>
+                        <select id="adminRole" required>
+                            <option value="admin">Administrador</option>
+                            <option value="superadmin">Super Administrador</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminStatus">Estado *</label>
+                        <select id="adminStatus" required>
+                            <option value="active">Activo</option>
+                            <option value="inactive">Inactivo</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeAdminUserModal()">Cancelar</button>
+                        <button type="submit" class="btn-save">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+    <!-- Modal Kilometraje de Ruta -->
+    <div class="modal" id="kilometrajeModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-tachometer-alt"></i> Detalle de Kilometraje</h3>
+                <span class="close" onclick="closeKilometrajeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="kilometrajeContent">
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #667eea;"></i>
+                        <p style="margin-top: 15px; color: #666;">Cargando datos...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

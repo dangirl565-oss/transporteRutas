@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Admin Module</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .test {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background: #252526;
+        }
+        .test h3 {
+            margin-top: 0;
+            color: #4ec9b0;
+        }
+        .success {
+            color: #4ec9b0;
+        }
+        .error {
+            color: #f48771;
+        }
+        .warning {
+            color: #dcdcaa;
+        }
+        pre {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+            border: 1px solid #444;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 3px;
+            background: #0e639c;
+            color: white;
+            font-family: inherit;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug Admin Module</h1>
+    
+    <button onclick="runAllTests()">▶️ Ejecutar Todas las Pruebas</button>
+    <button onclick="location.reload()">🔄 Recargar</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+
+        function addTest(title, content, status = 'info') {
+            const div = document.createElement('div');
+            div.className = 'test';
+            div.innerHTML = `
+                <h3>${title}</h3>
+                <div class="${status}">${content}</div>
+            `;
+            results.appendChild(div);
+        }
+
+        function addPre(data) {
+            return `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        async function test1_CheckSession() {
+            addTest('Test 1: Verificar Sesión', 'Ejecutando...', 'warning');
+            try {
+                const response = await fetch('api/admin_check_session.php');
+                const result = await response.json();
+                
+                if (result.logged_in) {
+                    addTest('Test 1: Verificar Sesión', 
+                        `✅ Sesión activa<br>Usuario: ${result.user.username}<br>Rol: ${result.user.role}${addPre(result)}`, 
+                        'success');
+                    return true;
+                } else {
+                    addTest('Test 1: Verificar Sesión', 
+                        `❌ No hay sesión activa${addPre(result)}`, 
+                        'error');
+                    return false;
+                }
+            } catch (error) {
+                addTest('Test 1: Verificar Sesión', 
+                    `❌ Error: ${error.message}`, 
+                    'error');
+                return false;
+            }
+        }
+
+        async function test2_LoadUsers() {
+            addTest('Test 2: Cargar Usuarios', 'Ejecutando...', 'warning');
+            try {
+                const response = await fetch('api/admin_users.php');
+                const result = await response.json();
+                
+                if (result.success) {
+                    addTest('Test 2: Cargar Usuarios', 
+                        `✅ ${result.users.length} usuarios cargados${addPre(result)}`, 
+                        'success');
+                    return result.users;
+                } else {
+                    addTest('Test 2: Cargar Usuarios', 
+                        `❌ Error: ${result.message}${addPre(result)}`, 
+                        'error');
+                    return null;
+                }
+            } catch (error) {
+                addTest('Test 2: Cargar Usuarios', 
+                    `❌ Error: ${error.message}`, 
+                    'error');
+                return null;
+            }
+        }
+
+        async function test3_CheckDOM() {
+            addTest('Test 3: Verificar DOM', 'Ejecutando...', 'warning');
+            
+            const checks = [];
+            
+            // Verificar módulo
+            const module = document.getElementById('admin-users');
+            checks.push(`Módulo #admin-users: ${module ? '✅ Existe' : '❌ No existe'}`);
+            
+            // Verificar tabla
+            const tbody = document.getElementById('adminUsersTableBody');
+            checks.push(`Tabla #adminUsersTableBody: ${tbody ? '✅ Existe' : '❌ No existe'}`);
+            
+            // Verificar modal
+            const modal = document.getElementById('adminUserModal');
+            checks.push(`Modal #adminUserModal: ${modal ? '✅ Existe' : '❌ No existe'}`);
+            
+            // Verificar menu item
+            const menuItem = document.querySelector('[data-module="admin-users"]');
+            checks.push(`Menu item [data-module="admin-users"]: ${menuItem ? '✅ Existe' : '❌ No existe'}`);
+            
+            // Verificar función loadAdminUsers
+            checks.push(`Función loadAdminUsers: ${typeof loadAdminUsers === 'function' ? '✅ Definida' : '❌ No definida'}`);
+            
+            // Verificar función switchModule
+            checks.push(`Función switchModule: ${typeof switchModule === 'function' ? '✅ Definida' : '❌ No definida'}`);
+            
+            const allOk = checks.every(c => c.includes('✅'));
+            
+            addTest('Test 3: Verificar DOM', 
+                checks.join('<br>'), 
+                allOk ? 'success' : 'error');
+            
+            return allOk;
+        }
+
+        async function test4_TestLoadFunction() {
+            addTest('Test 4: Probar loadAdminUsers()', 'Ejecutando...', 'warning');
+            
+            if (typeof loadAdminUsers !== 'function') {
+                addTest('Test 4: Probar loadAdminUsers()', 
+                    '❌ La función loadAdminUsers no está definida', 
+                    'error');
+                return false;
+            }
+            
+            try {
+                await loadAdminUsers();
+                addTest('Test 4: Probar loadAdminUsers()', 
+                    '✅ Función ejecutada. Revisa la consola del navegador para ver los logs.', 
+                    'success');
+                return true;
+            } catch (error) {
+                addTest('Test 4: Probar loadAdminUsers()', 
+                    `❌ Error al ejecutar: ${error.message}`, 
+                    'error');
+                return false;
+            }
+        }
+
+        async function test5_CheckScripts() {
+            addTest('Test 5: Verificar Scripts Cargados', 'Ejecutando...', 'warning');
+            
+            const scripts = Array.from(document.scripts).map(s => s.src);
+            const checks = [];
+            
+            const hasAdminUsers = scripts.some(s => s.includes('admin_users.js'));
+            checks.push(`admin_users.js: ${hasAdminUsers ? '✅ Cargado' : '❌ No cargado'}`);
+            
+            const hasAdminAuth = scripts.some(s => s.includes('admin_auth.js'));
+            checks.push(`admin_auth.js: ${hasAdminAuth ? '✅ Cargado' : '❌ No cargado'}`);
+            
+            const hasApp = scripts.some(s => s.includes('app.js'));
+            checks.push(`app.js: ${hasApp ? '✅ Cargado' : '❌ No cargado'}`);
+            
+            addTest('Test 5: Verificar Scripts Cargados', 
+                checks.join('<br>') + addPre(scripts.filter(s => s.includes('.js'))), 
+                'success');
+        }
+
+        async function runAllTests() {
+            results.innerHTML = '';
+            
+            addTest('Iniciando Diagnóstico', 'Ejecutando todas las pruebas...', 'warning');
+            
+            await test1_CheckSession();
+            await test2_LoadUsers();
+            await test3_CheckDOM();
+            await test5_CheckScripts();
+            await test4_TestLoadFunction();
+            
+            addTest('Diagnóstico Completo', '✅ Todas las pruebas ejecutadas. Revisa los resultados arriba.', 'success');
+        }
+
+        // Auto-ejecutar al cargar
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 500);
+        });
+    </script>
+    
+    <!-- Cargar los mismos scripts que index.html -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/admin_auth.js"></script>
+    <script src="assets/js/admin_users.js"></script>
+</body>
+</html>

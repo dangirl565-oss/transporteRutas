@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Ruta - DistribuSys</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="assets/css/conductor.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <i class="fas fa-truck-moving"></i>
+            <div>
+                <h1 id="conductorName">Cargando...</h1>
+                <p>Vista de Conductor</p>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            Cerrar Sesión
+        </button>
+    </div>
+
+    <!-- Loading Section -->
+    <div id="loadingSection" class="container">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p style="margin-top: 20px; color: #666;">Cargando tu ruta...</p>
+        </div>
+    </div>
+
+    <!-- No Route Section -->
+    <div id="noRouteSection" class="container" style="display: none;">
+        <div class="no-route-message">
+            <i class="fas fa-route"></i>
+            <h2>No tienes rutas activas</h2>
+            <p>En este momento no tienes rutas asignadas.</p>
+            <p style="margin-top: 10px;">Contacta al administrador para más información.</p>
+            <button onclick="location.reload()" class="btn btn-primary" style="margin-top: 20px; display: inline-flex;">
+                <i class="fas fa-redo"></i> Actualizar
+            </button>
+        </div>
+    </div>
+
+    <!-- Route Section -->
+    <div id="routeSection" class="container" style="display: none;">
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h2><i class="fas fa-chart-line"></i> Progreso de Entregas</h2>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <i class="fas fa-box"></i>
+                        <span><span id="deliveredCount">0</span>/<span id="totalCount">0</span> facturas</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="locationsCount">0/0 ubicaciones</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section" id="mapSection">
+            <h2><i class="fas fa-map"></i> Mapa de Mi Ruta</h2>
+            <div id="map"></div>
+            <div id="routeInfo" style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px; display: none;">
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 150px;">
+                        <i class="fas fa-ruler" style="color: #667eea;"></i>
+                        <strong>Distancia Lineal:</strong>
+                        <span id="linearDistance">Calculando...</span>
+                    </div>
+                    <div style="flex: 1; min-width: 150px;">
+                        <i class="fas fa-route" style="color: #667eea;"></i>
+                        <strong>Distancia por Carretera:</strong>
+                        <span id="osrmDistance">Calculando...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deliveries Section -->
+        <div class="deliveries-section">
+            <h2><i class="fas fa-clipboard-list"></i> Mis Entregas</h2>
+            <div id="deliveriesList"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación de Entrega -->
+    <div id="confirmDeliveryModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> Confirmar Entrega</h2>
+                <button class="modal-close" onclick="closeConfirmDeliveryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="confirmDeliveryContent">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/js/conductor.js"></script>
+</body>
+</html>

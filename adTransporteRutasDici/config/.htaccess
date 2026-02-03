@@ -1,0 +1,5 @@
+# Proteger archivos de configuración
+<Files "*">
+    Order Allow,Deny
+    Deny from all
+</Files>
